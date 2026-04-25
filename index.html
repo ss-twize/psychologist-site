@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Елена Романова — Психолог-психотерапевт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#f0f5f2', 100: '#e0ebe5', 200: '#c1d7cb', 300: '#9dc0b0',
+              400: '#74a590', 500: '#5a8a72', 600: '#4a7260', 700: '#3d5e4f',
+              800: '#334d42', 900: '#2b3f37',
+            },
+            warm: {
+              50: '#fdf9f5', 100: '#faf5ef', 200: '#f4e8d9', 300: '#e8d0b8',
+              400: '#d4aa88', 500: '#c4956a', 600: '#b07d52', 700: '#8f6340',
+              800: '#734f34', 900: '#5e412c',
+            },
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --bg: #faf7f4; }
+    body { background-color: var(--bg); }
+    html { scroll-behavior: smooth; }
+
+    .skip-link { position: absolute; top: -40px; left: 0; background: #4a7260; color: #fff; padding: 8px 16px; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+
+    :focus-visible { outline: 2px solid #4a7260; outline-offset: 3px; border-radius: 4px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+      .fade-up.visible { opacity: 1; transform: none; }
+      .fade-up:nth-child(2) { transition-delay: .1s; }
+      .fade-up:nth-child(3) { transition-delay: .2s; }
+      .fade-up:nth-child(4) { transition-delay: .3s; }
+    }
+
+    .nav-shadow { box-shadow: 0 2px 24px rgba(43,63,55,.08); }
+
+    #mobile-menu { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .3s ease, opacity .3s ease; }
+    #mobile-menu.open { max-height: 420px; opacity: 1; }
+
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(74,114,96,.12); }
+
+    .form-field {
+      width: 100%; padding: 12px 16px; border: 1.5px solid #c1d7cb;
+      border-radius: 12px; background: #fdf9f5; font-family: 'DM Sans', sans-serif;
+      font-size: 15px; color: #2b3f37; transition: border-color .2s, box-shadow .2s;
+    }
+    .form-field:focus { border-color: #4a7260; box-shadow: 0 0 0 3px rgba(74,114,96,.15); outline: none; }
+    .form-field::placeholder { color: #a0b8ad; }
+    .form-field.error { border-color: #d97070; }
+
+    .quote-mark::before {
+      content: '\201C'; font-family: 'Playfair Display', serif; font-size: 72px;
+      line-height: .7; color: #c1d7cb; display: block; margin-bottom: 4px;
+    }
+
+    .radio-option { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1.5px solid #c1d7cb; cursor: pointer; transition: border-color .2s, background .2s; }
+    .radio-option:has(input:checked) { border-color: #4a7260; background: #f0f5f2; }
+
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+<a href="#main" class="skip-link">Перейти к содержанию</a>
+
+<!-- ══════════════ NAV ══════════════ -->
+<header id="nav" class="fixed inset-x-0 top-0 z-50 bg-[#faf7f4]/95 backdrop-blur-sm transition-shadow duration-300">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 py-4" aria-label="Главное меню">
+    <div class="flex items-center justify-between">
+
+      <a href="#" class="flex flex-col leading-tight" aria-label="На главную">
+        <span class="font-serif text-xl font-semibold text-sage-900">Елена Романова</span>
+        <span class="text-[11px] text-sage-500 tracking-widest uppercase">Психолог · Психотерапевт</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-7" role="list">
+        <li><a href="#about"        class="text-sm text-gray-500 hover:text-sage-800 transition-colors">Обо мне</a></li>
+        <li><a href="#services"     class="text-sm text-gray-500 hover:text-sage-800 transition-colors">Услуги</a></li>
+        <li><a href="#process"      class="text-sm text-gray-500 hover:text-sage-800 transition-colors">Как проходит</a></li>
+        <li><a href="#testimonials" class="text-sm text-gray-500 hover:text-sage-800 transition-colors">Отзывы</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="#appointment" class="hidden md:inline-flex items-center gap-1.5 bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors">
+          Записаться
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/>
+          </svg>
+        </a>
+        <button id="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"
+          class="md:hidden p-2 rounded-lg text-gray-500 hover:bg-sage-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" role="menu">
+      <ul class="py-4 mt-3 border-t border-sage-100 space-y-0.5">
+        <li><a href="#about"        role="menuitem" class="block px-3 py-2.5 text-sm text-gray-600 rounded-lg hover:bg-sage-50 hover:text-sage-800 transition-colors">Обо мне</a></li>
+        <li><a href="#services"     role="menuitem" class="block px-3 py-2.5 text-sm text-gray-600 rounded-lg hover:bg-sage-50 hover:text-sage-800 transition-colors">Услуги</a></li>
+        <li><a href="#process"      role="menuitem" class="block px-3 py-2.5 text-sm text-gray-600 rounded-lg hover:bg-sage-50 hover:text-sage-800 transition-colors">Как проходит</a></li>
+        <li><a href="#testimonials" role="menuitem" class="block px-3 py-2.5 text-sm text-gray-600 rounded-lg hover:bg-sage-50 hover:text-sage-800 transition-colors">Отзывы</a></li>
+        <li class="pt-2">
+          <a href="#appointment" role="menuitem" class="block text-center bg-sage-600 hover:bg-sage-700 text-white font-medium py-3 rounded-xl transition-colors text-sm">
+            Записаться на консультацию
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="min-h-screen flex items-center pt-20" aria-labelledby="hero-h1">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center">
+
+      <!-- Text -->
+      <div class="order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 bg-sage-100 text-sage-700 text-xs font-semibold px-4 py-1.5 rounded-full mb-7 uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-sage-500 pulse-dot" aria-hidden="true"></span>
+          Ведётся запись
+        </div>
+
+        <h1 id="hero-h1" class="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.15] text-sage-900 mb-6">
+          Место, где вас<br>
+          <em class="not-italic text-warm-500">слышат</em> и понимают
+        </h1>
+
+        <p class="text-lg text-gray-500 leading-relaxed mb-8 max-w-md">
+          Помогаю справляться с тревогой, выйти из кризиса и выстроить жизнь,
+          которая действительно нравится. Без осуждения и клише.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-12">
+          <a href="#appointment"
+            class="inline-flex justify-center items-center gap-2 bg-sage-600 hover:bg-sage-700 text-white font-semibold px-7 py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-sage-200 text-[15px]">
+            Записаться на консультацию
+          </a>
+          <a href="#about"
+            class="inline-flex justify-center items-center gap-2 text-sage-700 font-medium px-7 py-4 rounded-xl border border-sage-200 hover:border-sage-400 bg-white transition-colors text-[15px]">
+            Узнать обо мне
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-8 border-t border-sage-100">
+          <div>
+            <div class="font-serif text-3xl font-semibold text-sage-800">8+</div>
+            <div class="text-xs text-gray-400 mt-1">лет практики</div>
+          </div>
+          <div>
+            <div class="font-serif text-3xl font-semibold text-sage-800">500+</div>
+            <div class="text-xs text-gray-400 mt-1">клиентов</div>
+          </div>
+          <div>
+            <div class="font-serif text-3xl font-semibold text-sage-800">96%</div>
+            <div class="text-xs text-gray-400 mt-1">рекомендуют</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo block -->
+      <div class="order-1 lg:order-2 relative">
+        <div class="relative max-w-sm mx-auto lg:max-w-none">
+          <div class="absolute inset-0 bg-sage-100 rounded-3xl translate-x-4 translate-y-4" aria-hidden="true"></div>
+          <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-xl">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700&auto=format&fit=crop&q=80"
+              alt="Елена Романова — психолог-психотерапевт"
+              class="w-full h-full object-cover"
+              loading="eager"
+            >
+          </div>
+
+          <!-- Floating card -->
+          <div class="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl p-4 max-w-[190px]">
+            <p class="text-xs font-semibold text-sage-800 mb-2">Записались на этой неделе</p>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-3xl font-bold text-sage-700">12</span>
+              <div class="flex -space-x-2" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1499557354967-2b2d8910bcca?w=40&h=40&fit=crop" alt="" class="w-7 h-7 rounded-full border-2 border-white object-cover">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop" alt="" class="w-7 h-7 rounded-full border-2 border-white object-cover">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop" alt="" class="w-7 h-7 rounded-full border-2 border-white object-cover">
+              </div>
+            </div>
+          </div>
+
+          <!-- Badge -->
+          <div class="absolute -top-4 -right-4 bg-warm-500 text-white rounded-2xl p-3 shadow-lg" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+              <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"/>
+            </svg>
+            <p class="text-[10px] font-semibold mt-1 leading-tight opacity-90">Безопасное<br>пространство</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TRUST BAR ══════════════ -->
+<div class="bg-sage-50 border-y border-sage-100 py-7" aria-label="Образование">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <p class="text-center text-[10px] text-sage-400 uppercase tracking-widest mb-5 font-semibold">Образование и подход</p>
+    <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-sage-700 font-medium">
+      <span>МГУ им. Ломоносова</span>
+      <span class="text-sage-200" aria-hidden="true">·</span>
+      <span>Когнитивно-поведенческая терапия</span>
+      <span class="text-sage-200" aria-hidden="true">·</span>
+      <span>Схема-терапия</span>
+      <span class="text-sage-200" aria-hidden="true">·</span>
+      <span>EMDR-терапия</span>
+      <span class="text-sage-200" aria-hidden="true">·</span>
+      <span>Член РПО</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about" class="py-20 lg:py-28" aria-labelledby="about-h2">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 xl:gap-20 items-center">
+
+      <!-- Photo collage -->
+      <div class="relative" aria-hidden="true">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-4 pt-6">
+            <div class="rounded-2xl overflow-hidden aspect-[4/5]">
+              <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&auto=format&fit=crop&q=80" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden aspect-video">
+              <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=400&auto=format&fit=crop&q=80" alt="" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="rounded-2xl overflow-hidden aspect-video">
+              <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400&auto=format&fit=crop&q=80" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden aspect-[4/5]">
+              <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&auto=format&fit=crop&q=80" alt="" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-20 h-20 rounded-2xl bg-warm-100" aria-hidden="true"></div>
+      </div>
+
+      <!-- Text -->
+      <div class="fade-up">
+        <p class="text-warm-500 text-xs font-semibold uppercase tracking-widest mb-3">Обо мне</p>
+        <h2 id="about-h2" class="font-serif text-3xl sm:text-4xl text-sage-900 mb-6 leading-snug">
+          Верю, что каждый заслуживает жить лучше
+        </h2>
+        <div class="space-y-4 text-gray-500 leading-relaxed">
+          <p>Меня зовут Елена Романова. Я практикующий психолог и психотерапевт с опытом 8 лет. Специализируюсь на тревоге, депрессии, кризисных состояниях и трудностях в отношениях.</p>
+          <p>В работе использую доказательные методы: КПТ, EMDR и схема-терапию. Каждая техника проверена научными исследованиями — вы получаете не разговор ни о чём, а конкретный инструмент.</p>
+          <p>Моя задача — создать пространство, где вы можете быть собой, говорить о важном и двигаться к переменам без давления.</p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <div class="bg-sage-50 rounded-2xl p-4">
+            <div class="w-10 h-10 bg-sage-200 rounded-xl flex items-center justify-center mb-3" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-sage-700"><path d="M11.7 2.805a.75.75 0 01.6 0A60.65 60.65 0 0122.83 8.72a.75.75 0 01-.231 1.337 49.949 49.949 0 00-9.902 3.912l-.003.002-.34.18a.75.75 0 01-.707 0A50.009 50.009 0 007.5 12.174v-.224c0-.131.067-.248.172-.311a54.614 54.614 0 014.653-2.52.75.75 0 00-.65-1.352 56.129 56.129 0 00-4.78 2.589 1.858 1.858 0 00-.859 1.228 49.803 49.803 0 00-4.634-1.527.75.75 0 01-.231-1.337A60.653 60.653 0 0111.7 2.805z"/></svg>
+            </div>
+            <p class="text-sm font-semibold text-sage-800">МГУ + 3 специализации</p>
+            <p class="text-xs text-gray-400 mt-1">Высшее психологическое образование</p>
+          </div>
+          <div class="bg-warm-50 rounded-2xl p-4">
+            <div class="w-10 h-10 bg-warm-200 rounded-xl flex items-center justify-center mb-3" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-warm-700"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 6a.75.75 0 00-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 000-1.5h-3.75V6z" clip-rule="evenodd"/></svg>
+            </div>
+            <p class="text-sm font-semibold text-warm-800">2000+ часов практики</p>
+            <p class="text-xs text-gray-400 mt-1">Личная и групповая работа</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section id="services" class="py-20 bg-sage-50" aria-labelledby="services-h2">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <div class="text-center mb-14">
+      <p class="text-warm-500 text-xs font-semibold uppercase tracking-widest mb-3">Направления</p>
+      <h2 id="services-h2" class="font-serif text-3xl sm:text-4xl text-sage-900">С чем я работаю</h2>
+      <p class="mt-4 text-gray-500 max-w-md mx-auto text-[15px]">Каждый случай уникален — но вот запросы, с которыми обращаются чаще всего:</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <article class="card-hover bg-white rounded-3xl p-6">
+        <div class="w-12 h-12 bg-sage-100 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-sage-600"><path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd"/></svg>
+        </div>
+        <h3 class="font-serif text-xl text-sage-900 mb-2">Индивидуальная терапия</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Личная работа один на один под ваши запросы и цели</p>
+        <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-sm font-semibold text-sage-700">3 500 ₽ / сессия</span>
+          <span class="text-xs text-gray-300">50 мин</span>
+        </div>
+      </article>
+
+      <article class="card-hover bg-white rounded-3xl p-6">
+        <div class="w-12 h-12 bg-warm-100 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-warm-600"><path fill-rule="evenodd" d="M8.25 6.75a3.75 3.75 0 117.5 0 3.75 3.75 0 01-7.5 0zM15.75 9.75a3 3 0 116 0 3 3 0 01-6 0zM2.25 9.75a3 3 0 116 0 3 3 0 01-6 0zM6.31 15.117A6.745 6.745 0 0112 12a6.745 6.745 0 016.709 7.498.75.75 0 01-.372.568A12.696 12.696 0 0112 21.75c-2.305 0-4.47-.612-6.337-1.684a.75.75 0 01-.372-.568 6.787 6.787 0 011.019-4.38z" clip-rule="evenodd"/><path d="M5.082 14.254a8.287 8.287 0 00-1.308 5.135 9.687 9.687 0 01-1.764-.44l-.115-.04a.563.563 0 01-.373-.487l-.01-.121a3.75 3.75 0 013.57-4.047zM20.226 19.389a8.287 8.287 0 00-1.308-5.135 3.75 3.75 0 013.57 4.047l-.01.121a.563.563 0 01-.373.486l-.115.04c-.567.2-1.156.349-1.764.441z"/></svg>
+        </div>
+        <h3 class="font-serif text-xl text-sage-900 mb-2">Семейная терапия</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Помогу восстановить близость и найти общий язык в паре</p>
+        <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-sm font-semibold text-sage-700">5 000 ₽ / сессия</span>
+          <span class="text-xs text-gray-300">80 мин</span>
+        </div>
+      </article>
+
+      <article class="card-hover bg-white rounded-3xl p-6">
+        <div class="w-12 h-12 bg-violet-50 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-violet-400"><path fill-rule="evenodd" d="M9 4.5a.75.75 0 01.721.544l.813 2.846a3.75 3.75 0 002.576 2.576l2.846.813a.75.75 0 010 1.442l-2.846.813a3.75 3.75 0 00-2.576 2.576l-.813 2.846a.75.75 0 01-1.442 0l-.813-2.846a3.75 3.75 0 00-2.576-2.576l-2.846-.813a.75.75 0 010-1.442l2.846-.813A3.75 3.75 0 007.466 7.89l.813-2.846A.75.75 0 019 4.5z" clip-rule="evenodd"/></svg>
+        </div>
+        <h3 class="font-serif text-xl text-sage-900 mb-2">Тревога и стресс</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Разберёмся с тревожными мыслями и хроническим стрессом</p>
+        <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-sm font-semibold text-sage-700">3 500 ₽ / сессия</span>
+          <span class="text-xs text-gray-300">50 мин</span>
+        </div>
+      </article>
+
+      <article class="card-hover bg-sage-800 rounded-3xl p-6">
+        <div class="w-12 h-12 bg-sage-700 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-sage-300"><path d="M4.913 2.658c2.075-.27 4.19-.408 6.337-.408 2.147 0 4.262.139 6.337.408 1.922.25 3.291 1.861 3.405 3.727a4.403 4.403 0 00-1.032-.211 50.89 50.89 0 00-8.42 0c-2.358.196-4.04 2.19-4.04 4.434v4.286a4.47 4.47 0 002.433 3.984L7.28 21.53A.75.75 0 016 21v-4.03a48.527 48.527 0 01-1.087-.128C2.905 16.58 1.5 14.833 1.5 12.862V6.638c0-1.97 1.405-3.718 3.413-3.979z"/><path d="M15.75 7.5c-1.376 0-2.739.057-4.086.169C10.124 7.797 9 9.103 9 10.609v4.285c0 1.507 1.128 2.814 2.67 2.94 1.243.102 2.5.157 3.768.165l2.782 2.781a.75.75 0 001.28-.53v-2.39l.33-.026c1.542-.125 2.67-1.433 2.67-2.94v-4.286c0-1.505-1.125-2.811-2.664-2.94A49.392 49.392 0 0015.75 7.5z"/></svg>
+        </div>
+        <h3 class="font-serif text-xl text-white mb-2">Онлайн-консультации</h3>
+        <p class="text-sm text-sage-300 leading-relaxed">Работаем через Zoom — из любой точки мира и в любое время</p>
+        <div class="mt-5 pt-4 border-t border-sage-700 flex items-center justify-between">
+          <span class="text-sm font-semibold text-sage-200">3 500 ₽ / сессия</span>
+          <span class="text-xs text-sage-500">50 мин</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PROCESS ══════════════ -->
+<section id="process" class="py-20 lg:py-28" aria-labelledby="process-h2">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+
+    <div class="text-center mb-16">
+      <p class="text-warm-500 text-xs font-semibold uppercase tracking-widest mb-3">Процесс</p>
+      <h2 id="process-h2" class="font-serif text-3xl sm:text-4xl text-sage-900">Как это работает</h2>
+      <p class="mt-4 text-gray-500 max-w-sm mx-auto text-[15px]">Четыре шага от первого контакта до первых изменений</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="text-center fade-up">
+        <div class="w-14 h-14 bg-sage-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <span class="font-serif text-2xl font-bold text-sage-700" aria-hidden="true">1</span>
+        </div>
+        <h3 class="font-semibold text-sage-900 mb-2">Заявка</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Оставьте заявку — я отвечу в течение часа</p>
+      </div>
+      <div class="text-center fade-up">
+        <div class="w-14 h-14 bg-warm-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <span class="font-serif text-2xl font-bold text-warm-600" aria-hidden="true">2</span>
+        </div>
+        <h3 class="font-semibold text-sage-900 mb-2">Знакомство</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Бесплатный звонок 15 минут: расскажете запрос, я — о работе</p>
+      </div>
+      <div class="text-center fade-up">
+        <div class="w-14 h-14 bg-sage-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <span class="font-serif text-2xl font-bold text-sage-700" aria-hidden="true">3</span>
+        </div>
+        <h3 class="font-semibold text-sage-900 mb-2">Первая сессия</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Разбираем запрос, намечаем цели и выстраиваем план</p>
+      </div>
+      <div class="text-center fade-up">
+        <div class="w-14 h-14 bg-warm-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <span class="font-serif text-2xl font-bold text-warm-600" aria-hidden="true">4</span>
+        </div>
+        <h3 class="font-semibold text-sage-900 mb-2">Прогресс</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Регулярные встречи и заметный результат</p>
+      </div>
+    </div>
+
+    <div class="mt-14 bg-gradient-to-br from-sage-50 to-warm-50 rounded-3xl p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div>
+        <h3 class="font-serif text-xl text-sage-900 mb-1">Первичная консультация — бесплатно</h3>
+        <p class="text-gray-500 text-sm">15 минут по телефону без обязательств</p>
+      </div>
+      <a href="#appointment" class="shrink-0 bg-sage-600 hover:bg-sage-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
+        Записаться бесплатно
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section id="testimonials" class="py-20 bg-sage-50" aria-labelledby="reviews-h2">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <div class="text-center mb-14">
+      <p class="text-warm-500 text-xs font-semibold uppercase tracking-widest mb-3">Отзывы</p>
+      <h2 id="reviews-h2" class="font-serif text-3xl sm:text-4xl text-sage-900">Истории клиентов</h2>
+      <p class="mt-4 text-gray-500 text-[15px]">Реальные люди, реальные изменения</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <blockquote class="bg-white rounded-3xl p-7">
+        <div class="quote-mark" aria-hidden="true"></div>
+        <p class="text-gray-500 leading-relaxed text-sm">Пришла с паническими атаками и страхом публичных выступлений. За 4 месяца стала спокойнее — снова выступаю на публике. Это изменило мою карьеру.</p>
+        <footer class="mt-5 flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&h=80&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" aria-hidden="true">
+          <div>
+            <cite class="font-semibold text-sage-900 text-sm not-italic">Мария, 31 год</cite>
+            <p class="text-xs text-gray-400">PR-менеджер</p>
+          </div>
+        </footer>
+      </blockquote>
+
+      <blockquote class="bg-white rounded-3xl p-7">
+        <div class="quote-mark" aria-hidden="true"></div>
+        <p class="text-gray-500 leading-relaxed text-sm">Работали над тревогой и выгоранием. Умеет задавать нужные вопросы в нужный момент. После полугода терапии совсем другое качество жизни.</p>
+        <footer class="mt-5 flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" aria-hidden="true">
+          <div>
+            <cite class="font-semibold text-sage-900 text-sm not-italic">Дмитрий, 38 лет</cite>
+            <p class="text-xs text-gray-400">IT-директор</p>
+          </div>
+        </footer>
+      </blockquote>
+
+      <blockquote class="bg-white rounded-3xl p-7 sm:col-span-2 lg:col-span-1">
+        <div class="quote-mark" aria-hidden="true"></div>
+        <p class="text-gray-500 leading-relaxed text-sm">Обратилась после развода. Казалось, жизнь рухнула. Елена помогла не просто пережить это, но заново выстроить себя. Сейчас я счастливее, чем была в браке.</p>
+        <footer class="mt-5 flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" aria-hidden="true">
+          <div>
+            <cite class="font-semibold text-sage-900 text-sm not-italic">Анна, 44 года</cite>
+            <p class="text-xs text-gray-400">Предприниматель</p>
+          </div>
+        </footer>
+      </blockquote>
+    </div>
+
+    <div class="mt-10 flex justify-center items-center gap-3" aria-label="Рейтинг: 4.97 из 5 на основе 148 отзывов">
+      <div class="flex gap-0.5" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-amber-400"><path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-amber-400"><path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-amber-400"><path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-amber-400"><path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-amber-400"><path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd"/></svg>
+      </div>
+      <span class="font-bold text-sage-900">4.97</span>
+      <span class="text-gray-400 text-sm">из 5 · 148 отзывов</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ APPOINTMENT FORM ══════════════ -->
+<section id="appointment" class="py-20 lg:py-28" aria-labelledby="form-h2">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-5 gap-12 items-start">
+
+      <!-- Info -->
+      <div class="lg:col-span-2">
+        <p class="text-warm-500 text-xs font-semibold uppercase tracking-widest mb-3">Запись</p>
+        <h2 id="form-h2" class="font-serif text-3xl sm:text-4xl text-sage-900 mb-5 leading-snug">
+          Готовы сделать первый шаг?
+        </h2>
+        <p class="text-gray-500 leading-relaxed mb-8 text-[15px]">
+          Заполните форму — свяжусь в течение часа и подберём удобное время для первого звонка.
+        </p>
+
+        <ul class="space-y-4" aria-label="Гарантии">
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-sage-100 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-sage-600"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-sage-800 text-sm">Полная конфиденциальность</p>
+              <p class="text-xs text-gray-400 mt-0.5">Всё, о чём вы расскажете — строго между нами</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-sage-100 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-sage-600"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-sage-800 text-sm">Без осуждения</p>
+              <p class="text-xs text-gray-400 mt-0.5">Принимаю вас такими, какие вы есть</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-warm-100 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-warm-600"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-sage-800 text-sm">Первый звонок — бесплатно</p>
+              <p class="text-xs text-gray-400 mt-0.5">15 минут знакомства без обязательств</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="mt-10 pt-7 border-t border-gray-100">
+          <p class="text-xs text-gray-400 mb-3 uppercase tracking-wider font-semibold">Или напишите напрямую</p>
+          <div class="space-y-2.5">
+            <a href="tel:+79001234567" class="flex items-center gap-2 text-sm text-sage-700 hover:text-sage-900 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path fill-rule="evenodd" d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z" clip-rule="evenodd"/></svg>
+              +7 (900) 123-45-67
+            </a>
+            <a href="https://t.me/elena_romanova_psy" class="flex items-center gap-2 text-sm text-sage-700 hover:text-sage-900 transition-colors" rel="noopener">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              @elena_romanova_psy
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="lg:col-span-3">
+        <form
+          id="appt-form"
+          class="bg-white rounded-3xl p-7 sm:p-8 border border-sage-100 shadow-sm"
+          aria-label="Форма записи на консультацию"
+          novalidate
+        >
+          <h3 class="font-serif text-2xl text-sage-900 mb-6">Оставить заявку</h3>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-name" class="block text-sm font-medium text-sage-800 mb-1.5">
+                Ваше имя <span class="text-warm-500" aria-hidden="true">*</span>
+              </label>
+              <input type="text" id="f-name" name="name" class="form-field" placeholder="Анна" required autocomplete="given-name" aria-required="true">
+            </div>
+            <div>
+              <label for="f-phone" class="block text-sm font-medium text-sage-800 mb-1.5">
+                Телефон <span class="text-warm-500" aria-hidden="true">*</span>
+              </label>
+              <input type="tel" id="f-phone" name="phone" class="form-field" placeholder="+7 (___) ___-__-__" required autocomplete="tel" aria-required="true">
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label for="f-contact" class="block text-sm font-medium text-sage-800 mb-1.5">Удобный способ связи</label>
+            <select id="f-contact" name="contact" class="form-field">
+              <option value="">Выберите...</option>
+              <option value="phone">Звонок</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="telegram">Telegram</option>
+              <option value="email">Email</option>
+            </select>
+          </div>
+
+          <fieldset class="mt-4">
+            <legend class="block text-sm font-medium text-sage-800 mb-2">Формат</legend>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="radio-option">
+                <input type="radio" name="format" value="online" class="accent-sage-600 shrink-0">
+                <span>
+                  <span class="text-sm font-medium text-sage-800 block">Онлайн</span>
+                  <span class="text-xs text-gray-400">Zoom / Meet</span>
+                </span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="format" value="offline" class="accent-sage-600 shrink-0">
+                <span>
+                  <span class="text-sm font-medium text-sage-800 block">Очно</span>
+                  <span class="text-xs text-gray-400">Москва, Цветной б.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="mt-4">
+            <label for="f-message" class="block text-sm font-medium text-sage-800 mb-1.5">
+              С чем хотите обратиться? <span class="text-gray-400 font-normal">(необязательно)</span>
+            </label>
+            <textarea id="f-message" name="message" rows="4" class="form-field resize-none"
+              placeholder="Кратко опишите, что вас беспокоит. Это поможет лучше подготовиться к знакомству..."></textarea>
+          </div>
+
+          <div class="mt-4">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="f-privacy" name="privacy" required aria-required="true" class="mt-0.5 accent-sage-600 shrink-0">
+              <span class="text-xs text-gray-400 leading-relaxed">
+                Согласен(а) на обработку персональных данных и ознакомлен(а) с
+                <a href="#" class="text-sage-600 hover:underline">политикой конфиденциальности</a>
+              </span>
+            </label>
+          </div>
+
+          <button type="submit"
+            class="mt-6 w-full bg-sage-600 hover:bg-sage-700 active:scale-[.98] text-white font-semibold px-8 py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-sage-200/60 text-[15px] flex items-center justify-center gap-2 group">
+            Отправить заявку
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">
+              <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+
+          <p class="mt-3 text-center text-xs text-gray-400">Отвечу в течение часа (пн–пт, 10:00–20:00)</p>
+
+          <div id="form-success" class="hidden mt-5 bg-sage-50 border border-sage-200 rounded-2xl p-5 text-center" role="alert" aria-live="polite">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-sage-500 mx-auto mb-2" aria-hidden="true">
+              <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+            </svg>
+            <p class="font-semibold text-sage-800">Заявка отправлена!</p>
+            <p class="text-sm text-gray-400 mt-1">Свяжусь с вами в ближайшее время</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FINAL CTA ══════════════ -->
+<section class="py-20 bg-sage-800" aria-labelledby="cta-h2">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+    <p class="text-sage-400 text-xs font-semibold uppercase tracking-widest mb-5">Начните сегодня</p>
+    <h2 id="cta-h2" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white mb-5 leading-snug">
+      Вы заслуживаете лучшего.<br>
+      <span class="text-warm-300">Шаг первый — самый важный.</span>
+    </h2>
+    <p class="text-sage-300 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+      Самое сложное — решиться. Напишите прямо сейчас, и мы вместе разберёмся, как я могу помочь.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#appointment"
+        class="inline-flex justify-center items-center gap-2 bg-warm-500 hover:bg-warm-400 text-white font-semibold px-8 py-4 rounded-xl transition-all hover:shadow-xl text-[15px]">
+        Записаться на консультацию
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+      </a>
+      <a href="https://t.me/elena_romanova_psy" rel="noopener"
+        class="inline-flex justify-center items-center gap-2 text-white border border-sage-600 hover:border-sage-400 font-medium px-8 py-4 rounded-xl transition-colors text-[15px]">
+        Написать в Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="bg-sage-900 py-12" role="contentinfo">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="grid sm:grid-cols-3 gap-8 mb-10">
+      <div>
+        <p class="font-serif text-xl font-semibold text-white mb-1">Елена Романова</p>
+        <p class="text-[10px] text-sage-500 tracking-widest uppercase mb-4">Психолог · Психотерапевт</p>
+        <p class="text-sm text-sage-400 leading-relaxed">Помогаю справляться с тревогой и выстраивать жизнь, которая нравится.</p>
+      </div>
+      <div>
+        <h3 class="text-xs font-semibold text-sage-300 uppercase tracking-wider mb-4">Навигация</h3>
+        <ul class="space-y-2">
+          <li><a href="#about"        class="text-sm text-sage-500 hover:text-white transition-colors">Обо мне</a></li>
+          <li><a href="#services"     class="text-sm text-sage-500 hover:text-white transition-colors">Услуги</a></li>
+          <li><a href="#process"      class="text-sm text-sage-500 hover:text-white transition-colors">Как проходит</a></li>
+          <li><a href="#testimonials" class="text-sm text-sage-500 hover:text-white transition-colors">Отзывы</a></li>
+          <li><a href="#appointment"  class="text-sm text-sage-500 hover:text-white transition-colors">Запись</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xs font-semibold text-sage-300 uppercase tracking-wider mb-4">Контакты</h3>
+        <ul class="space-y-2">
+          <li><a href="tel:+79001234567"           class="text-sm text-sage-500 hover:text-white transition-colors">+7 (900) 123-45-67</a></li>
+          <li><a href="mailto:elena@therapist.ru"  class="text-sm text-sage-500 hover:text-white transition-colors">elena@therapist.ru</a></li>
+          <li><a href="https://t.me/elena_romanova_psy" class="text-sm text-sage-500 hover:text-white transition-colors" rel="noopener">Telegram</a></li>
+          <li class="text-sm text-sage-600 pt-2">Москва, Цветной бульвар</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-sage-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-xs text-sage-600">© 2024 Елена Романова. Все права защищены.</p>
+      <a href="#" class="text-xs text-sage-600 hover:text-sage-400 transition-colors">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Nav shadow on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('nav-shadow', window.scrollY > 8);
+  }, { passive: true });
+
+  // ── Mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let open = false;
+  burger.addEventListener('click', () => {
+    open = !open;
+    mobileMenu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    open = false;
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Открыть меню');
+  }));
+
+  // ── Fade-in observer
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+  }
+
+  // ── Phone mask
+  const phone = document.getElementById('f-phone');
+  phone.addEventListener('input', e => {
+    let v = e.target.value.replace(/\D/g, '');
+    if (v.startsWith('8')) v = '7' + v.slice(1);
+    if (!v.startsWith('7') && v.length) v = '7' + v;
+    v = v.slice(0, 11);
+    let m = '+7';
+    if (v.length > 1) m += ' (' + v.slice(1, 4);
+    if (v.length >= 4) m += ')';
+    if (v.length > 4) m += ' ' + v.slice(4, 7);
+    if (v.length > 7) m += '-' + v.slice(7, 9);
+    if (v.length > 9) m += '-' + v.slice(9, 11);
+    e.target.value = m;
+  });
+
+  // ── Form submit
+  const form = document.getElementById('appt-form');
+  const success = document.getElementById('form-success');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name    = document.getElementById('f-name');
+    const ph      = document.getElementById('f-phone');
+    const privacy = document.getElementById('f-privacy');
+    let ok = true;
+
+    [name, ph].forEach(el => {
+      if (!el.value.trim()) { el.classList.add('error'); ok = false; }
+    });
+    if (!privacy.checked) { privacy.style.outline = '2px solid #d97070'; ok = false; }
+    if (!ok) return;
+
+    form.querySelectorAll('input, select, textarea, button[type=submit]').forEach(el => el.disabled = true);
+    success.classList.remove('hidden');
+    success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  form.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', () => { el.classList.remove('error'); el.style.outline = ''; });
+  });
+</script>
+</body>
+</html>
